@@ -1,0 +1,166 @@
+/* ===== Tema Gruvbox Dark para Waybar ===== */
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  font-weight: 500;
+  color: #ebdbb2;
+  border: none;
+}
+
+/* Fundo translúcido */
+#waybar {
+  background: rgba(40, 40, 40, 0.85);
+  border-bottom: 1px solid rgba(60, 56, 54, 0.7);
+  transition: background 0.3s ease;
+}
+
+/* Módulos gerais */
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#tray,
+#custom-logo,
+#workspaces {
+  padding: 0 12px;
+  margin: 0 4px;
+  border-radius: 8px;
+}
+
+/* Workspaces */
+#workspaces button {
+  padding: 0 8px;
+  margin: 2px;
+  border-radius: 6px;
+  color: #ebdbb2;
+  background: transparent;
+}
+
+#workspaces button.active {
+  background: #3c3836;
+  color: #fabd2f;
+  font-weight: bold;
+}
+
+#workspaces button:hover {
+  background: rgba(214, 93, 14, 0.4);
+  color: #fbf1c7;
+}
+
+/* Logo Hyprland */
+#custom-logo {
+  color: #d65d0e;
+  font-size: 16px;
+}
+
+/* Clock */
+#clock {
+  /* color: #b16286; */
+  color: #ebdbb2;
+  font-weight: 900;
+}
+
+/* Rede */
+#network {
+  color: #458588;
+}
+
+/* Volume */
+#pulseaudio {
+  color: #d79921;
+}
+
+/* Bateria */
+#battery {
+  color: #98971a;
+}
+
+/* Tray */
+#tray {
+  padding-right: 10px;
+}
+
+/* Estado de energia baixa */
+#battery.warning {
+  color: #d65d0e;
+}
+
+#battery.critical {
+  color: #cc241d;
+  font-weight: bold;
+}
+
+
+/* ===== Spotify (Gruvbox) ===== */
+#custom-spotify {
+  color: #b8bb26;
+  /* verde suave do Gruvbox */
+  padding: 0 12px;
+  border-radius: 8px;
+  min-width: 120px;
+}
+
+#custom-spotify:hover {
+  background: rgba(152, 151, 26, 0.2);
+  transition: background 0.2s ease;
+}
+
+#custom-spotify.paused {
+  color: #d79921;
+  /* amarelo se pausado */
+}
+
+/* Botões de power */
+#custom-power {
+  color: #fb4934;
+  /* vermelho Gruvbox */
+  padding: 0 8px;
+  border-radius: 6px;
+  margin: 0 2px;
+}
+
+#custom-power:hover {
+  background: rgba(203, 36, 49, 0.2);
+  transition: background 0.2s ease;
+  font-size: large;
+  margin: 0 4px;
+  /* cursor: pointer; */
+}
+
+/* Módulo Bluetooth */
+#custom-bluetooth {
+  color: #83a598;
+  font-size: large;
+  /* azul suave Gruvbox */
+  padding: 0 8px;
+  border-radius: 6px;
+}
+
+#custom-bluetooth:hover {
+  background: rgba(131, 165, 152, 0.2);
+  transition: background 0.2s ease;
+  /* cursor: pointer; */
+}
+
+@define-color background #2C2A24;
+@define-color second-background #3A372F;
+@define-color text #DDD5C4;
+@define-color borders #A0907A;
+@define-color focused #D08B57;
+@define-color focused2 #BFAA80;
+@define-color color1 #7699A3;
+@define-color color2 #8D7AAE;
+@define-color color3 #78997A;
+@define-color urgent #B05A5A;
+
+#wireplumber:hover {
+  color: @color1;
+}
+#wireplumber {
+  padding: 0 5px;
+}
+
+#wireplumber.muted {
+  background-color: @color2;
+}

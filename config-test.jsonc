@@ -1,0 +1,19 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "modules-left": ["custom/logo"],
+  "modules-center": [],
+  "modules-right": ["clock"],
+  "custom/logo": {
+    "format": "",
+    "tooltip": "Hyprland + Waybar",
+    "on-click": "hyprctl dispatch exec kitty",
+    "interval": 0
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A, %d de %B de %Y}",
+    "interval": 60
+  }
+}
