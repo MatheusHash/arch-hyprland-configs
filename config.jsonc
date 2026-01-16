@@ -1,129 +1,99 @@
 {
-  "layer": "top",
-  "position": "top",
-  "height": 30,
-  "modules-left": [
-    "custom/logo",
-    "hyprland/workspaces",
-    "custom/spotify"
-  ],
-  "modules-center": [
-    "clock"
-  ],
-  "modules-right": [
-    "network",
-    "custom/microphone",
-    // "pulseaudio",
-    "wireplumber",
-    "tray",
-    "battery",
-    "custom/bluetooth",
-    "custom/power"
-  ],
-  "custom/power": {
-    "format": "{}",
-    "exec": "echo ''",
-    "tooltip": "Desligar ⏻ / Reiniciar ⟳",
-    "on-click": "~/.config/waybar/scripts/power.sh",
-    "interval": 0
-  },
-  "custom/spotify": {
-    "format": "{}",
-    "exec": "~/.config/waybar/scripts/spotify.sh",
-    "interval": 3,
-    // "on-click": "if ! pgrep -x spotify > /dev/null; then spotify & else playerctl --player=spotify play-pause; fi",
-    "on-click": "playerctl --player=spotify play-pause",
-    "on-scroll-down": "playerctl --player=spotify volume 0.02-",
-    "on-scroll-up": "playerctl --player=spotify volume 0.02+",
-    "tooltip": false
-  },
-  "custom/bluetooth": {
-    "format": "",
-    "tooltip": "Gerenciar Bluetooth",
-    "on-click": "~/.config/waybar/scripts/bluetooth.sh"
-  },
-  "wireplumber": {
-    "scroll-step": 5,
-    "format": "{icon}{volume}%",
-    "format-bluetooth": "{icon}{volume}% ",
-    "format-bluetooth-muted": " {icon}",
-    "format-muted": "",
-    "format-icons": {
-      "headphone": "",
-      "hands-free": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": [
-        " :",
-        " :",
-        " :"
-      ]
+    "layer": "top",
+    "position": "top",
+    "height": 34, /* Aumentei levemente para caber as bordas arredondadas do tema */
+    "spacing": 4,
+    "modules-left": [
+        "custom/logo",
+        "hyprland/workspaces",
+        "custom/spotify",
+        "custom/muffon"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "network",
+        "custom/microphone",
+        "wireplumber",
+        "tray",
+        "battery",
+        "custom/bluetooth",
+        "custom/power"
+    ],
+    "custom/power": {
+        "format": "",
+        "tooltip": "Desligar / Reiniciar",
+        "on-click": "~/.config/waybar/scripts/power.sh"
     },
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-    "on-click-right": "pavucontrol"
-  },
-  "custom/logo": {
-    "format": "",
-    "tooltip": "Hyprland + Waybar",
-    // "on-click": "hyprctl dispatch exec kitty",
-    "on-click": "rofi -show drun -show-icons -icons Papirus",
-    "interval": 0
-  },
-  
-  "hyprland/workspaces": {
-    "format": "{name}",
-    "on-click": "hyprctl dispatch workspace {id}",
-    "all-outputs": true,
-    "disable-scroll": false,
-    "persistent_workspaces": {
-      "*": 5
+    "custom/muffon": {
+        "format": "{}",
+        "exec": "~/.config/waybar/scripts/muffon.sh",
+        "interval": 1,
+        "on-click": "~/.config/waybar/scripts/muffon.sh toggle",
+        "on-scroll-down": "~/.config/waybar/scripts/muffon.sh vol-down",
+        "on-scroll-up": "~/.config/waybar/scripts/muffon.sh vol-up",
+        "tooltip": false
+    },
+    "custom/bluetooth": {
+        "format": "",
+        "tooltip": "Gerenciar Bluetooth",
+        "on-click": "~/.config/waybar/scripts/bluetooth.sh"
+    },
+    "wireplumber": {
+        "scroll-step": 5,
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{icon} {volume}% ",
+        "format-bluetooth-muted": " {icon}",
+        "format-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+    "custom/logo": {
+        "format": "  ",
+        "tooltip": "Menu de Apps",
+        "on-click": "rofi -show drun",
+        "interval": 0
+    },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "all-outputs": true,
+        "disable-scroll": false,
+        "persistent_workspaces": {
+            "*": 5
+        }
+    },
+    "clock": {
+        "format": "  {:%H:%M    %d/%m}",
+        "tooltip-format": "{:%A, %d de %B de %Y}"
+    },
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀 Wired",
+        "format-disconnected": "󰤭 Off",
+        "tooltip-format": "{ipaddr}"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-icons": ["󰁺", "󰁻", "󰁽", "󰂀", "󰂂"]
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
     }
-  },
-  "clock": {
-    "format": "{:%d de %B de %Y - %H:%M}",
-    "tooltip-format": "{:%A, %d de %B de %Y}",
-    // "locale": "pt_BR.UTF-8"
-  },
-  "network": {
-    "format-wifi": "  {essid} ({signalStrength}%)",
-    "format-ethernet": "󰈀  {ifname}",
-    "format-disconnected": "󰤭  Desconectado",
-    "tooltip-format": "{ifname} - {ipaddr}/{cidr}"
-  },
-  // "pulseaudio": {
-  //   "format": "{icon} {volume}%",
-  //   "format-muted": "󰝟",
-  //   "tooltip-format": "Volume: {volume}%",
-  //   "on-click": "pavucontrol",
-  //   "scroll-step": 2,
-  //   "format-icons": {
-  //     "default": [
-  //       "",
-  //       ""
-  //     ]
-  //   }
-  // },
-  // "custom/microphone": {
-  //   "format": "mic - on/off",
-  //   // "on-click": "",
-  //   "interval": 0
-  // },
-  "battery": {
-    "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "tooltip-format": "Bateria: {capacity}% ({status})",
-    "format-icons": [
-      "󰁺",
-      "󰁻",
-      "󰁽",
-      "󰂀",
-      "󰂂"
-    ]
-  },
-  "tray": {
-    "icon-size": 16,
-    "spacing": 10
-  }
 }

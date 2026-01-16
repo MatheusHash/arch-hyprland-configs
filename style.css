@@ -1,166 +1,145 @@
-/* ===== Tema Gruvbox Dark para Waybar ===== */
+/* * TOKYO NIGHT THEME para Waybar 
+ */
 
 * {
-  font-family: "JetBrainsMono Nerd Font";
-  font-size: 13px;
-  font-weight: 500;
-  color: #ebdbb2;
-  border: none;
+    font-family: "JetBrainsMono Nerd Font", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
 }
 
-/* Fundo translúcido */
-#waybar {
-  background: rgba(40, 40, 40, 0.85);
-  border-bottom: 1px solid rgba(60, 56, 54, 0.7);
-  transition: background 0.3s ease;
+window#waybar {
+    background-color: rgba(26, 27, 38, 0.8); /* Fundo #1a1b26 com transparência */
+    border-bottom: 2px solid #7aa2f7; /* Linha azul fina embaixo */
+    color: #c0caf5;
+    transition-property: background-color;
+    transition-duration: .5s;
 }
 
-/* Módulos gerais */
-#clock,
-#battery,
-#network,
-#pulseaudio,
-#tray,
-#custom-logo,
+/* --- Workspaces --- */
 #workspaces {
-  padding: 0 12px;
-  margin: 0 4px;
-  border-radius: 8px;
+    background-color: #1a1b26;
+    margin: 5px;
+    padding: 0px 5px;
+    border-radius: 15px;
+    border: 1px solid #24283b;
 }
 
-/* Workspaces */
 #workspaces button {
-  padding: 0 8px;
-  margin: 2px;
-  border-radius: 6px;
-  color: #ebdbb2;
-  background: transparent;
-}
-
-#workspaces button.active {
-  background: #3c3836;
-  color: #fabd2f;
-  font-weight: bold;
+    padding: 0px 10px;
+    color: #565f89; /* Cor desativada */
+    background-color: transparent;
+    /* Remove sombras padrão */
+    box-shadow: none;
+    text-shadow: none;
+    border: none;
+    border-radius: 15px;
 }
 
 #workspaces button:hover {
-  background: rgba(214, 93, 14, 0.4);
-  color: #fbf1c7;
+    background-color: #24283b;
+    color: #c0caf5;
 }
 
-/* Logo Hyprland */
-#custom-logo {
-  color: #d65d0e;
-  font-size: 16px;
+#workspaces button.active {
+    background-color: #7aa2f7; /* Azul Tokyo */
+    color: #1a1b26; /* Texto escuro para contraste */
 }
 
-/* Clock */
-#clock {
-  /* color: #b16286; */
-  color: #ebdbb2;
-  font-weight: 900;
+#workspaces button.urgent {
+    background-color: #f7768e; /* Vermelho */
+    color: #1a1b26;
 }
 
-/* Rede */
-#network {
-  color: #458588;
-}
-
-/* Volume */
-#pulseaudio {
-  color: #d79921;
-}
-
-/* Bateria */
-#battery {
-  color: #98971a;
-}
-
-/* Tray */
-#tray {
-  padding-right: 10px;
-}
-
-/* Estado de energia baixa */
-#battery.warning {
-  color: #d65d0e;
-}
-
-#battery.critical {
-  color: #cc241d;
-  font-weight: bold;
-}
-
-
-/* ===== Spotify (Gruvbox) ===== */
-#custom-spotify {
-  color: #b8bb26;
-  /* verde suave do Gruvbox */
-  padding: 0 12px;
-  border-radius: 8px;
-  min-width: 120px;
-}
-
-#custom-spotify:hover {
-  background: rgba(152, 151, 26, 0.2);
-  transition: background 0.2s ease;
-}
-
-#custom-spotify.paused {
-  color: #d79921;
-  /* amarelo se pausado */
-}
-
-/* Botões de power */
+/* --- Módulos Gerais --- */
+/* Formato de "Pílula" para todos os módulos */
+#custom-logo,
+#custom-spotify,
+#custom-muffon,
+#clock,
+#network,
+#custom-microphone,
+#wireplumber,
+#tray,
+#battery,
+#custom-bluetooth,
 #custom-power {
-  color: #fb4934;
-  /* vermelho Gruvbox */
-  padding: 0 8px;
-  border-radius: 6px;
-  margin: 0 2px;
+    background-color: #24283b; /* Fundo secundário Tokyo Night */
+    padding: 0px 15px;
+    margin: 5px 3px;
+    border-radius: 15px;
+    color: #c0caf5;
+    border: 1px solid #1a1b26;
 }
 
-#custom-power:hover {
-  background: rgba(203, 36, 49, 0.2);
-  transition: background 0.2s ease;
-  font-size: large;
-  margin: 0 4px;
-  /* cursor: pointer; */
+/* Cores Específicas por Módulo (Gradiente Tokyo Night) */
+
+#custom-logo {
+    background-color: #7aa2f7;
+    color: #1a1b26;
+    padding: 0px 10px;
+    font-size: 16px;
+    margin-left: 10px;
 }
 
-/* Módulo Bluetooth */
-#custom-bluetooth {
-  color: #83a598;
-  font-size: large;
-  /* azul suave Gruvbox */
-  padding: 0 8px;
-  border-radius: 6px;
+#clock {
+    background-color: #1a1b26;
+    color: #bb9af7; /* Roxo */
+    border: 1px solid #bb9af7;
 }
 
-#custom-bluetooth:hover {
-  background: rgba(131, 165, 152, 0.2);
-  transition: background 0.2s ease;
-  /* cursor: pointer; */
+#custom-spotify, #custom-muffon {
+    color: #9ece6a; /* Verde */
 }
 
-@define-color background #2C2A24;
-@define-color second-background #3A372F;
-@define-color text #DDD5C4;
-@define-color borders #A0907A;
-@define-color focused #D08B57;
-@define-color focused2 #BFAA80;
-@define-color color1 #7699A3;
-@define-color color2 #8D7AAE;
-@define-color color3 #78997A;
-@define-color urgent #B05A5A;
-
-#wireplumber:hover {
-  color: @color1;
+#network {
+    color: #7dcfff; /* Ciano */
 }
+
 #wireplumber {
-  padding: 0 5px;
+    color: #bb9af7; /* Roxo */
 }
 
-#wireplumber.muted {
-  background-color: @color2;
+#battery {
+    color: #e0af68; /* Laranja */
+}
+
+#battery.charging {
+    color: #9ece6a;
+}
+
+#battery.critical:not(.charging) {
+    background-color: #f7768e;
+    color: #1a1b26;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#custom-power {
+    background-color: #f7768e; /* Vermelho */
+    color: #1a1b26;
+    margin-right: 10px;
+    padding: 0px 12px;
+}
+
+#tray {
+    background-color: #24283b;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#custom-bluetooth {
+    color: #7aa2f7;
+}
+
+/* Animação de Piscar para bateria crítica */
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
 }
